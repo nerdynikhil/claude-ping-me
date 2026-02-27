@@ -1,58 +1,82 @@
 # claude-ping-me
 
-Plays a notification sound when Claude Code is waiting for your input.
+**You tell Claude what to do. You go scroll Instagram. Claude pings you when it's done.**
 
-When using Claude Code CLI, Claude sometimes needs user input — choosing an approach, approving a plan, answering a question. If you step away from the screen, you miss it and Claude sits idle. This plugin plays a short chime so you know to come back.
+That's it. That's the plugin.
 
-## How it works
+---
 
-Claude Code has a **hooks system**. The `Notification` event fires when Claude needs attention. This plugin hooks into the `idle_prompt` notification and plays a sound.
+If you're a vibe coder — someone who gives Claude a task, switches to another tab, and mindlessly scrolls until something happens — this is for you. No more checking back every 30 seconds. No more finding out Claude has been waiting for your approval for 10 minutes while you were watching reels.
 
-## Installation
+Claude Code plays a sound when:
+- It **finishes a response** and is waiting for your next prompt
+- It's been **idle** and needs your input (approve a plan, pick an approach, etc.)
 
-1. Clone or download this repo:
+You hear the ping. You come back. You vibe.
+
+## Setup
+
+1. Clone it:
    ```bash
    git clone https://github.com/nerdynikhil/claude-ping-me.git ~/claude-ping-me
    ```
 
-2. Add the plugin path to your Claude Code settings (`~/.claude/settings.json`):
+2. Add the hooks to your `~/.claude/settings.json`:
    ```json
    {
-     "plugins": ["~/claude-ping-me"]
+     "hooks": {
+       "Notification": [
+         {
+           "matcher": "idle_prompt",
+           "hooks": [
+             {
+               "type": "command",
+               "command": "bash /path/to/claude-ping-me/hooks/play-sound.sh"
+             }
+           ]
+         }
+       ],
+       "Stop": [
+         {
+           "matcher": "",
+           "hooks": [
+             {
+               "type": "command",
+               "command": "bash /path/to/claude-ping-me/hooks/play-sound.sh"
+             }
+           ]
+         }
+       ]
+     }
    }
    ```
 
-3. Restart Claude Code. The next time Claude goes idle waiting for input, you'll hear a ping.
+   Replace `/path/to/claude-ping-me` with the actual path (e.g. `/Users/you/claude-ping-me`).
 
-## Requirements
+   If you already have stuff in your settings file, just merge the `hooks` key in — don't overwrite.
 
-**macOS**: No extra dependencies — uses built-in `afplay`.
+3. Restart Claude Code. Done.
 
-**Linux**: Needs one of these audio players installed:
-- `mpg123` (recommended) — `sudo apt install mpg123`
-- `ffplay` (from ffmpeg) — `sudo apt install ffmpeg`
-- `aplay` / `paplay` — usually pre-installed
+## Platform support
 
-**Windows** (Git Bash / MSYS2): Uses PowerShell's `MediaPlayer` — no extra dependencies.
+| OS | Player | Dependencies |
+|----|--------|-------------|
+| macOS | `afplay` | None (built-in) |
+| Linux | `mpg123` / `ffplay` / `paplay` | `sudo apt install mpg123` |
+| Windows | PowerShell `MediaPlayer` | None |
 
-## Customization
+## Want a different sound?
 
-Want a different sound? Replace `sounds/ping.mp3` with your own MP3 file (keep the filename the same, or update `play-sound.sh`).
+Swap out `sounds/ping.mp3` with whatever you want. Keep the filename or update `hooks/play-sound.sh`.
 
-## File structure
+## How it works under the hood
 
-```
-claude-ping-me/
-├── .claude-plugin/
-│   └── plugin.json       # Plugin manifest
-├── hooks/
-│   ├── hooks.json         # Hook definitions
-│   └── play-sound.sh      # Cross-platform sound player
-├── sounds/
-│   └── ping.mp3           # Notification chime
-├── README.md
-└── LICENSE
-```
+Claude Code has a [hooks system](https://docs.anthropic.com/en/docs/claude-code/hooks). We hook into two events:
+
+- **`Notification` (matcher: `idle_prompt`)** — fires when Claude has been idle and needs your attention
+- **`Stop`** — fires when Claude finishes responding
+
+Both run `play-sound.sh`, which detects your OS and plays `sounds/ping.mp3` with the right audio player.
 
 ## License
 
