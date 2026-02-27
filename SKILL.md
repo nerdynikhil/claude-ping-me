@@ -9,11 +9,46 @@ You give Claude a task. You switch tabs. Claude pings you when it needs you. Nev
 
 ## Install
 
+**Step 1:** Install the skill
+
 ```bash
 npx skills add nerdynikhil/claude-ping-me -g -y
 ```
 
-That's it. Works with Claude Code, Cursor, Copilot, Windsurf, and 30+ other agents.
+**Step 2:** Add hooks to your `~/.claude/settings.json`
+
+```json
+{
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "idle_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.agents/skills/claude-ping-me/hooks/play-sound.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $HOME/.agents/skills/claude-ping-me/hooks/play-sound.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+If you already have stuff in your settings file, just merge the `hooks` key in — don't overwrite.
+
+**Step 3:** Restart Claude Code. Done.
 
 ## What it does
 

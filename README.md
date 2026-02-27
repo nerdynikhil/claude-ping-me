@@ -43,7 +43,7 @@ If you prefer doing it yourself:
            "hooks": [
              {
                "type": "command",
-               "command": "bash /path/to/claude-ping-me/hooks/play-sound.sh"
+               "command": "bash $HOME/.agents/skills/claude-ping-me/hooks/play-sound.sh"
              }
            ]
          }
@@ -54,7 +54,7 @@ If you prefer doing it yourself:
            "hooks": [
              {
                "type": "command",
-               "command": "bash /path/to/claude-ping-me/hooks/play-sound.sh"
+               "command": "bash $HOME/.agents/skills/claude-ping-me/hooks/play-sound.sh"
              }
            ]
          }
@@ -63,7 +63,7 @@ If you prefer doing it yourself:
    }
    ```
 
-   Replace `/path/to/claude-ping-me` with the actual path (e.g. `/Users/you/claude-ping-me`).
+   If you installed via `npx skills add`, the path above works as-is. If you cloned manually, replace with your actual path.
 
    If you already have stuff in your settings file, just merge the `hooks` key in — don't overwrite.
 
