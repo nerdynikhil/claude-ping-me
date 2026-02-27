@@ -5,46 +5,28 @@ description: Plays a notification sound when Claude Code is waiting for your inp
 
 # claude-ping-me
 
-Play a notification chime when Claude Code goes idle and is waiting for user input. Never miss a prompt again.
+You give Claude a task. You switch tabs. Claude pings you when it needs you. Never miss a prompt again.
 
-## When to use
+## Install
 
-Use this skill when you want audible notifications from Claude Code. It hooks into the `Notification` event with the `idle_prompt` matcher so a sound plays whenever Claude is waiting for you — useful if you step away from the terminal.
+```bash
+npx skills add nerdynikhil/claude-ping-me -g -y
+```
 
-## Instructions
+That's it. Works with Claude Code, Cursor, Copilot, Windsurf, and 30+ other agents.
 
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/nerdynikhil/claude-ping-me.git ~/claude-ping-me
-   ```
+## What it does
 
-2. Add the hook to your Claude Code settings (`~/.claude/settings.json`):
-   ```json
-   {
-     "hooks": {
-       "Notification": [
-         {
-           "matcher": "idle_prompt",
-           "hooks": [
-             {
-               "type": "command",
-               "command": "bash ~/claude-ping-me/hooks/play-sound.sh"
-             }
-           ]
-         }
-       ]
-     }
-   }
-   ```
-
-3. Restart Claude Code. You'll hear a ping whenever Claude is idle and waiting for input.
-
-## Customization
-
-Replace `sounds/ping.mp3` with any MP3 file to use your own notification sound.
+Plays a short chime when:
+- Claude **finishes responding** and is waiting for your next prompt
+- Claude has been **idle** and needs your input (approve a plan, pick an approach, etc.)
 
 ## Platform support
 
 - **macOS** — uses built-in `afplay` (no dependencies)
 - **Linux** — uses `mpg123`, `ffplay`, or `paplay`
 - **Windows** — uses PowerShell `MediaPlayer`
+
+## Customization
+
+Replace `sounds/ping.mp3` with any MP3 file to use your own sound.
