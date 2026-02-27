@@ -1,0 +1,12 @@
+{
+  "name": "claude-ping-me",
+  "description": "Plays a notification sound when Claude is waiting for your input",
+  "version": "1.0.0",
+  "author": {
+    "name": "Nikhil",
+    "email": "nklmarch17@gmail.com"
+  },
+  "repository": "https://github.com/nerdynikhil/claude-ping-me",
+  "license": "MIT",
+  "keywords": ["notification", "sound", "idle", "ping", "alert"]
+}
