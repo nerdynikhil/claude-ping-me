@@ -14,7 +14,19 @@ Claude Code plays a sound when:
 
 You hear the ping. You come back. You vibe.
 
-## Setup
+## Install
+
+### One-liner (recommended)
+
+```bash
+npx skills add nerdynikhil/claude-ping-me -g -y
+```
+
+That's it. Works with Claude Code, Cursor, Copilot, Windsurf, Cline, and 30+ other agents.
+
+### Manual setup
+
+If you prefer doing it yourself:
 
 1. Clone it:
    ```bash
